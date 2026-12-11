@@ -23,7 +23,7 @@ RUN apk add \
       linux-headers \
       perl-dev
 WORKDIR /tmp/nginx
-ADD --checksum=sha256:a9b690957fca84abdae8a9b52d66b1bb459282d7f01fe4b94b498ed8e977bdb3 https://nginx.org/download/nginx-1.31.10.tar.gz /tmp/nginx.tar.gz
+ADD --checksum=sha256:70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e https://nginx.org/download/nginx-1.31.11.tar.gz /tmp/nginx.tar.gz
 RUN tar -xzvf /tmp/nginx.tar.gz --strip-components=1
 COPY --from=fetch-openssl /tmp/openssl ./openssl
 COPY --from=fetch-pcre /tmp/pcre ./pcre

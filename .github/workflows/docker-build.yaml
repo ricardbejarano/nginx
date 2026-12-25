@@ -14,7 +14,7 @@ jobs:
   main:
     runs-on: "ubuntu-latest"
     env:
-      PUSH_IMAGE: ${{ github.repository_owner == 'ricardbejarano' && github.event_name != 'pull_request' && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || startsWith(github.ref, 'refs/tags/')) }}
+      PUSH_IMAGE: ${{ github.repository_owner == 'ricardbejarano' && github.event_name != 'pull_request' && (github.ref == format('refs/heads/{0}', github.event.repository.default_branch) || (github.ref_type == 'tag' && github.ref_name != 'latest')) }}
       RELEASE_TAG: ${{ github.ref_name }}
     steps:
       - name: "Checkout"
@@ -48,16 +48,19 @@ jobs:
           max_attempts: 3
           timeout_minutes: 30
           command: |
+            set --
             image_tag="$GITHUB_SHA"
             if [ "$PUSH_IMAGE" = true ]; then
               image_tag="$RELEASE_TAG"
+              if [ "$GITHUB_REF_TYPE" = branch ]; then
+                set -- --tag "docker.io/$GITHUB_REPOSITORY:latest" --tag "quay.io/$GITHUB_REPOSITORY:latest"
+              fi
             fi
 
             docker buildx build \
               --platform "linux/amd64" \
               --output "type=image,push=${PUSH_IMAGE}" \
-              --tag "docker.io/${{ github.repository }}:latest" \
-              --tag "docker.io/${{ github.repository }}:${image_tag}" \
-              --tag "quay.io/${{ github.repository }}:latest" \
-              --tag "quay.io/${{ github.repository }}:${image_tag}" \
+              --tag "docker.io/$GITHUB_REPOSITORY:${image_tag}" \
+              --tag "quay.io/$GITHUB_REPOSITORY:${image_tag}" \
+              "$@" \
               .

@@ -9,7 +9,7 @@
 ## Features
 
 * Compiled from source during build time
-* Bundles OpenSSL 4.1.0, PCRE2 10.49, and zlib 1.4
+* Bundles OpenSSL 4.1.1, PCRE2 10.50, and zlib 1.4
 * Built `FROM scratch`, with zero bloat
 * Reduced attack surface (no shell, no UNIX tools, no package manager...)
 * Runs as unprivileged (non-`root`) user
